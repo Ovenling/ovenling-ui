@@ -1,0 +1,13 @@
+name: Component gallery
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+        with:
+          toolchain: 1.97.1
+      - run: cargo test --locked --manifest-path gallery/Cargo.toml --no-default-features

@@ -1,0 +1,22 @@
+[package]
+name = "ovenling-gallery"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "MIT"
+
+[workspace]
+
+[features]
+default = ["native"]
+native = ["dep:eframe"]
+
+[dependencies]
+ovenling-ui = { path = "..", default-features = false, features = ["visual-tests"] }
+egui = { version = "=0.37.0", default-features = false }
+eframe = { version = "=0.37.0", optional = true, default-features = false, features = ["accesskit", "glow", "wayland", "x11", "links", "clipboard"] }
+
+[[bin]]
+name = "ovenling-gallery"
+path = "src/main.rs"
+required-features = ["native"]

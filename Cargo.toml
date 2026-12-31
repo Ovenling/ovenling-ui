@@ -1,0 +1,21 @@
+[package]
+name = "ovenling-ui"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "Shared egui settings components for Ovenling desktop applications"
+
+[dependencies]
+png = { version = "0.18", optional = true }
+egui = { version = ">=0.33.3, <0.38", default-features = false }
+
+[features]
+visual-tests = ["dep:png"]
+default = ["portal"]
+portal = ["dep:async-io", "dep:futures-lite", "dep:zbus"]
+
+[target.'cfg(target_os = "linux")'.dependencies]
+async-io = { version = "2", optional = true }
+futures-lite = { version = "2", optional = true }
+zbus = { version = "5.15", optional = true }
